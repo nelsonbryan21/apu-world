@@ -61,8 +61,8 @@ function App() {
       <Header language={language} onLanguageChange={setLanguage} />
       <main>
         <Hero language={language} />
-        <Story language={language} />
         <Routes language={language} />
+        <Story language={language} />
         <Guides language={language} />
         <MapExplorer language={language} />
         <Gallery language={language} />

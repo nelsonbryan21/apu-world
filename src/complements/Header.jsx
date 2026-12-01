@@ -53,11 +53,7 @@ function Header({ language, onLanguageChange }) {
       </div>
       <div className={`navigation-wrap${menuOpen ? ' menu-is-open' : ''}`}>
         <a className="brand-lockup" href="#inicio" aria-label="Apu World Travel, inicio" data-reveal="up">
-          <span className="brand-mark" aria-hidden="true">A</span>
-          <span className="brand-name">
-            <strong>APU</strong>
-            <small>WORLD TRAVEL</small>
-          </span>
+          <img src="/src/assets/logo.jpg" alt="Apu World Travel" id="brand-logo" />
         </a>
         <button
           type="button"

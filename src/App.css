@@ -161,8 +161,9 @@ p {
 }
 
 .button-champagne {
-  background: var(--champagne);
+  background: var(--parchment);
   color: var(--deep-ocean);
+  font-size: .8rem;
 }
 
 .button-champagne:hover {
