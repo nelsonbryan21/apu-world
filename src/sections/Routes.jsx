@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { routeCategories, routes } from './routeData.js'
+import { LiaMountainSolid } from "react-icons/lia";
 
 const categoryLabels = {
   es: { all: 'Todas las rutas', highland: 'Alta montaña', history: 'Historia', temples: 'Templos' },
@@ -78,18 +79,65 @@ function RouteDialog({ route, language, onClose }) {
 
 function Routes({ language }) {
   const [activeCategory, setActiveCategory] = useState('all')
+  const [activeRouteId, setActiveRouteId] = useState(routes[0].id)
+  const [routeTransition, setRouteTransition] = useState({ from: null, to: null })
   const [selectedRoute, setSelectedRoute] = useState(null)
   const isEnglish = language === 'en'
   const visibleRoutes = activeCategory === 'all'
     ? routes
     : routes.filter((route) => route.category === activeCategory)
+  const activeRouteIndex = visibleRoutes.findIndex((route) => route.id === activeRouteId)
+  const currentRouteIndex = activeRouteIndex < 0 ? 0 : activeRouteIndex
+  const currentRoute = visibleRoutes[currentRouteIndex]
+
+  const selectRoute = (routeId) => {
+    if (routeId === activeRouteId) return
+    setRouteTransition({ from: activeRouteId, to: routeId })
+    setActiveRouteId(routeId)
+  }
+
+  useEffect(() => {
+    if (
+      selectedRoute
+      || (typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ) return undefined
+
+    const carouselRoutes = activeCategory === 'all'
+      ? routes
+      : routes.filter((route) => route.category === activeCategory)
+    if (carouselRoutes.length < 2) return undefined
+
+    const timerId = window.setTimeout(() => {
+      const currentIndex = carouselRoutes.findIndex((route) => route.id === activeRouteId)
+      const nextIndex = (currentIndex + 1 + carouselRoutes.length) % carouselRoutes.length
+      const nextRoute = carouselRoutes[nextIndex]
+      setRouteTransition({ from: activeRouteId, to: nextRoute.id })
+      setActiveRouteId(nextRoute.id)
+    }, 1000)
+
+    return () => window.clearTimeout(timerId)
+  }, [activeCategory, activeRouteId, selectedRoute])
+
+  const selectCategory = (category) => {
+    setActiveCategory(category)
+    const firstRoute = category === 'all'
+      ? routes[0]
+      : routes.find((route) => route.category === category)
+    if (firstRoute) selectRoute(firstRoute.id)
+  }
+
+  const selectRelativeRoute = (direction) => {
+    const nextIndex = (currentRouteIndex + direction + visibleRoutes.length) % visibleRoutes.length
+    selectRoute(visibleRoutes[nextIndex].id)
+  }
 
   return (
     <section className="routes-section section-shell" id="rutas">
       <div className="section-heading routes-heading" data-reveal-stagger>
         <div>
-          <p className="eyebrow" data-reveal="up"><span className="eyebrow-line" />{isEnglish ? 'Find your way' : 'Encuentra tu camino'}</p>
-          <h2 data-reveal="title">{isEnglish ? <>Routes that stay<br /><em>with you.</em></> : <>Rutas que se quedan<br /><em>contigo.</em></>}</h2>
+          <p className="eyebrow" data-reveal="up"><LiaMountainSolid className="section-icon" data-reveal="up" />{isEnglish ? 'Featured destinations' : 'Destinos destacados'}</p>
+          {/* <h2 data-reveal="title">{isEnglish ? <>Routes that stay<br /><em>with you.</em></> : <>Rutas que se quedan<br /><em>contigo.</em></>}</h2> */}
         </div>
         <p className="section-intro" data-reveal="up">
           {isEnglish
@@ -103,7 +151,7 @@ function Routes({ language }) {
             type="button"
             key={category}
             className={activeCategory === category ? 'filter-chip is-active' : 'filter-chip'}
-            onClick={() => setActiveCategory(category)}
+            onClick={() => selectCategory(category)}
             aria-pressed={activeCategory === category}
           >
             {categoryLabels[language][category]}
@@ -111,28 +159,104 @@ function Routes({ language }) {
         ))}
         <span className="route-count" data-reveal="up">{String(visibleRoutes.length).padStart(2, '0')} {isEnglish ? 'journeys' : 'rutas'}</span>
       </div>
-      <div className="routes-grid">
-        {visibleRoutes.map((route, index) => (
-          <article className={`route-card${index === 0 && activeCategory === 'all' ? ' route-card-featured' : ''}`} key={route.id} data-reveal-stagger>
-            <div className="route-card-image" data-reveal="image">
-              <img src={route.image} alt="" loading="lazy" data-parallax="0.045" />
-              <span className="route-image-index">{String(routes.indexOf(route) + 1).padStart(2, '0')}</span>
-              <span className="route-category-label">{categoryLabels[language][route.category]}</span>
-            </div>
-            <div className="route-card-body">
-              <h3 data-reveal="title">{route.title[language]}</h3>
-              <p data-reveal="up">{route.description[language]}</p>
-              <div className="route-facts" data-reveal="up">
-                <span><small>{isEnglish ? 'Altitude' : 'Altitud'}</small>{route.altitude}</span>
-                <span><small>{isEnglish ? 'Duration' : 'Duración'}</small>{route.duration[language]}</span>
-                <span><small>{isEnglish ? 'Level' : 'Nivel'}</small>{route.difficulty[language]}</span>
-              </div>
-              <button className="route-detail-button" type="button" data-reveal="up" onClick={() => setSelectedRoute(route)}>
-                {isEnglish ? 'Explore itinerary' : 'Ver recorrido'} <span aria-hidden="true">↗</span>
+      <div className="route-carousel" data-reveal="up">
+        <div
+          className="route-carousel-stage"
+          role="group"
+          aria-roledescription={isEnglish ? 'carousel' : 'carrusel'}
+          aria-label={isEnglish ? 'Featured destinations' : 'Destinos destacados'}
+        >
+          {visibleRoutes.map((route, index) => {
+            let offset = index - currentRouteIndex
+            if (offset > visibleRoutes.length / 2) offset -= visibleRoutes.length
+            if (offset < -visibleRoutes.length / 2) offset += visibleRoutes.length
+            const isActive = offset === 0
+            const isOffstage = Math.abs(offset) > 1
+
+            return (
+              <button
+                className="route-carousel-card"
+                key={route.id}
+                type="button"
+                style={{
+                  '--route-shift': `${offset * 62}%`,
+                  '--route-scale': isActive ? 1 : 0.78,
+                  '--route-opacity': isActive ? 1 : isOffstage ? 0 : 0.5,
+                  '--route-blur': isActive ? '0px' : '1.5px',
+                  zIndex: 3 - Math.abs(offset),
+                }}
+                aria-label={isActive
+                  ? `${isEnglish ? 'View itinerary for' : 'Ver recorrido de'} ${route.title[language]}`
+                  : `${isEnglish ? 'Show destination' : 'Mostrar destino'} ${route.title[language]}`}
+                aria-current={isActive ? 'true' : undefined}
+                aria-hidden={isOffstage}
+                tabIndex={isOffstage ? -1 : 0}
+                onClick={() => {
+                  if (isActive) setSelectedRoute(route)
+                  else selectRoute(route.id)
+                }}
+              >
+                <span className="route-carousel-image" data-reveal="image">
+                  <img
+                    className={routeTransition.from === route.id
+                      ? 'is-exiting'
+                      : routeTransition.to === route.id
+                        ? 'is-entering'
+                        : undefined}
+                    src={route.image}
+                    alt=""
+                    loading={isOffstage ? 'lazy' : 'eager'}
+                  />
+                </span>
+                <span className="route-carousel-caption">
+                  <strong>{route.title[language]}</strong>
+                  <span>{route.tagline[language]}</span>
+                </span>
               </button>
-            </div>
-          </article>
-        ))}
+            )
+          })}
+        </div>
+        <div className="route-carousel-controls">
+          <button
+            className="route-carousel-arrow"
+            type="button"
+            aria-label={isEnglish ? 'Previous destination' : 'Destino anterior'}
+            onClick={() => selectRelativeRoute(-1)}
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div
+            className="route-carousel-pagination"
+            role="group"
+            aria-label={isEnglish ? 'Choose a destination' : 'Elegir destino'}
+          >
+            {visibleRoutes.map((route, index) => (
+              <button
+                className={index === currentRouteIndex ? 'is-active' : ''}
+                key={route.id}
+                type="button"
+                aria-label={`${isEnglish ? 'Show' : 'Mostrar'} ${route.title[language]}`}
+                aria-current={index === currentRouteIndex ? 'true' : undefined}
+                onClick={() => selectRoute(route.id)}
+              />
+            ))}
+          </div>
+          <button
+            className="route-carousel-arrow"
+            type="button"
+            aria-label={isEnglish ? 'Next destination' : 'Siguiente destino'}
+            onClick={() => selectRelativeRoute(1)}
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+          <button
+            className="route-carousel-details"
+            type="button"
+            onClick={() => setSelectedRoute(currentRoute)}
+          >
+            {isEnglish ? 'Explore itinerary' : 'Ver recorrido'} <span aria-hidden="true">↗</span>
+          </button>
+        </div>
       </div>
       {selectedRoute && (
         <RouteDialog

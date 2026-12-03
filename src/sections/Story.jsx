@@ -1,4 +1,5 @@
 import storyImage from '../assets/cusco-stone.jpg'
+import { MdMapsHomeWork } from "react-icons/md";
 
 function Story({ language }) {
   const isEnglish = language === 'en'
@@ -13,7 +14,7 @@ function Story({ language }) {
         </div>
       </div>
       <div className="story-copy" data-reveal-stagger>
-        <p className="eyebrow" data-reveal="up"><span className="eyebrow-line" />{isEnglish ? 'Our spirit' : 'Nuestra esencia'}</p>
+        <p className="eyebrow" data-reveal="up"><MdMapsHomeWork className="section-icon" data-reveal="up" />{isEnglish ? 'Our spirit' : 'Nuestra esencia'}</p>
         <h2 data-reveal="title">
           {isEnglish
             ? <>We travel with<br />our <em>roots showing.</em></>

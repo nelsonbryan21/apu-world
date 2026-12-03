@@ -53,7 +53,7 @@ function App() {
       {introVisible && (
         <div className="intro-screen" aria-hidden="true">
           <div className="intro-lockup">
-            <img className="intro-mark" src="/favicon.svg" alt="" />
+            <img className="intro-mark" src="src/assets/logo.jpg" alt="" />
             <span className="intro-caption">APU WORLD TRAVEL</span>
           </div>
         </div>

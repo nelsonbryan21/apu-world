@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Domine:wght@400..700&display=swap');
 :root {
   --ocean: #123c46;
   --deep-ocean: #0b2938;
@@ -12,6 +13,7 @@
   --shadow-card: 0 0 0 1px rgba(14, 43, 48, 0.045), 0 14px 32px -20px rgba(14, 43, 48, 0.26);
   --serif: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --sans: 'DM Sans', 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+  --domine: 'Domine', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --space: 8px;
   color: var(--ink);
   background: var(--parchment);
@@ -88,8 +90,8 @@ p {
 }
 
 .intro-mark {
-  width: 58px;
-  height: 56px;
+  width: 180px;
+  height: 160px;
   object-fit: contain;
   animation: intro-mark-zoom 4000ms
     cubic-bezier(0.23, 1, 0.32, 1) forwards;
@@ -111,12 +113,15 @@ p {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #637a74;
-  font-size: 9px;
+  color: var(--deep-ocean);
+  font-size: 1.2rem;
   font-weight: 600;
-  letter-spacing: 0.19em;
+  letter-spacing: 0.1em;
   line-height: 1.4;
-  text-transform: uppercase;
+  font-family: "Domine", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .eyebrow-line {
@@ -124,6 +129,10 @@ p {
   height: 1px;
   flex: 0 0 auto;
   background: var(--champagne);
+}
+.section-icon{
+  color: var(--titleColor);
+  font-size: 2rem;
 }
 
 .section-heading h2 {
@@ -161,13 +170,13 @@ p {
 }
 
 .button-champagne {
-  background: var(--parchment);
+  background: var(--titleColor);
   color: var(--deep-ocean);
   font-size: .8rem;
 }
 
 .button-champagne:hover {
-  background: #d7c19d;
+  background: var(--champagne);
 }
 
 .button-dark {
