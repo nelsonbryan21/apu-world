@@ -1,16 +1,17 @@
+import { GiStonePath } from "react-icons/gi";
 import { useState } from 'react'
 import { routes } from './routeData.js'
 
 const mapPins = [
-  { routeId: 'cusco-ancestral', x: 43, y: 58, label: { es: 'Cusco', en: 'Cusco' } },
-  { routeId: 'valle-sagrado', x: 29, y: 36, label: { es: 'Valle Sagrado', en: 'Sacred Valley' } },
-  { routeId: 'machu-picchu', x: 14, y: 53, label: { es: 'Machu Picchu', en: 'Machu Picchu' } },
-  { routeId: 'vinicunca', x: 71, y: 69, label: { es: 'Vinicunca', en: 'Vinicunca' } },
-  { routeId: 'salkantay', x: 25, y: 78, label: { es: 'Salkantay', en: 'Salkantay' } },
+  { routeId: 'city-tour-cusco', x: 43, y: 58, label: { es: 'Cusco', en: 'Cusco' } },
+  { routeId: 'valle-sagrado-machu-picchu', x: 29, y: 36, label: { es: 'Valle Sagrado', en: 'Sacred Valley' } },
+  { routeId: 'machu-picchu-tren', x: 14, y: 53, label: { es: 'Machu Picchu', en: 'Machu Picchu' } },
+  { routeId: 'montana-de-colores', x: 71, y: 69, label: { es: 'Vinicunca', en: 'Vinicunca' } },
+  { routeId: 'laguna-humantay', x: 25, y: 78, label: { es: 'Salkantay', en: 'Salkantay' } },
 ]
 
 function MapExplorer({ language }) {
-  const [selectedId, setSelectedId] = useState('machu-picchu')
+  const [selectedId, setSelectedId] = useState('machu-picchu-tren')
   const isEnglish = language === 'en'
   const selectedRoute = routes.find((route) => route.id === selectedId) ?? routes[0]
 
@@ -18,7 +19,7 @@ function MapExplorer({ language }) {
     <section className="map-section section-shell" id="mapa">
       <div className="section-heading map-heading" data-reveal-stagger>
         <div>
-          <p className="eyebrow" data-reveal="up"><span className="eyebrow-line" />{isEnglish ? 'A sense of place' : 'Ubícate en el camino'}</p>
+          <p className="eyebrow" data-reveal="up"><GiStonePath className="section-icon" data-reveal="up" /> {isEnglish ? 'A sense of place' : 'Ubícate en el camino'}</p>
           <h2 data-reveal="title">{isEnglish ? <>The Andes,<br /><em>at your feet.</em></> : <>Los Andes,<br /><em>a tu alcance.</em></>}</h2>
         </div>
         <p className="section-intro" data-reveal="up">
@@ -68,9 +69,7 @@ function MapExplorer({ language }) {
               <div><dt>{isEnglish ? 'Transfer' : 'Traslado'}</dt><dd>{selectedRoute.transfer[language]}</dd></div>
               <div><dt>{isEnglish ? 'Access' : 'Acceso'}</dt><dd>{selectedRoute.access[language]}</dd></div>
             </dl>
-            <a className="text-link" href="#rutas">
-              {isEnglish ? 'See itinerary' : 'Ver itinerario'} <span aria-hidden="true">↗</span>
-            </a>
+
           </div>
         </article>
       </div>

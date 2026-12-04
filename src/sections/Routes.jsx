@@ -196,7 +196,10 @@ function Routes({ language }) {
                   else selectRoute(route.id)
                 }}
               >
-                <span className="route-carousel-image" data-reveal="image">
+                <span
+                  className="route-carousel-image"
+                  data-reveal={route.id === 'city-tour-cusco' ? 'image-repeat' : 'image'}
+                >
                   <img
                     className={routeTransition.from === route.id
                       ? 'is-exiting'

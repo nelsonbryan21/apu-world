@@ -1,11 +1,12 @@
-function Footer({ language }) {
+function Footer({ language, isGalleryPage = false }) {
   const isEnglish = language === 'en'
+  const sectionHref = (href) => isGalleryPage ? `/${href}` : href
 
   return (
     <footer className="site-footer">
       <div className="footer-main" data-reveal-stagger>
         <div className="footer-brand" data-reveal="up">
-          <a className="brand-lockup brand-lockup-light" href="#inicio" data-reveal="up">
+          <a className="brand-lockup brand-lockup-light" href={sectionHref('#inicio')} data-reveal="up">
             <span className="brand-mark" aria-hidden="true">A</span>
             <span className="brand-name">
               <strong>APU</strong>
@@ -20,9 +21,9 @@ function Footer({ language }) {
         </div>
         <div className="footer-column" data-reveal-stagger>
           <h2 data-reveal="up">{isEnglish ? 'Explore' : 'Explora'}</h2>
-          <a href="#rutas" data-reveal="up">{isEnglish ? 'Signature routes' : 'Rutas emblemáticas'}</a>
-          <a href="#mapa" data-reveal="up">{isEnglish ? 'Route map' : 'Mapa de rutas'}</a>
-          <a href="#galeria" data-reveal="up">{isEnglish ? 'Photo journal' : 'Galería de viaje'}</a>
+          <a href={sectionHref('#rutas')} data-reveal="up">{isEnglish ? 'Signature routes' : 'Rutas emblemáticas'}</a>
+          <a href={sectionHref('#mapa')} data-reveal="up">{isEnglish ? 'Route map' : 'Mapa de rutas'}</a>
+          <a href={sectionHref('#galeria')} data-reveal="up">{isEnglish ? 'Photo journal' : 'Galería de viaje'}</a>
         </div>
         <div className="footer-column" data-reveal-stagger>
           <h2 data-reveal="up">{isEnglish ? 'Let’s talk' : 'Conversemos'}</h2>

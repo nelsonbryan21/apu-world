@@ -2,12 +2,12 @@
 // import mountainImage from '../assets/rainbow-mountain.jpg'
 // import valleyImage from '../assets/sacred-valley.jpg'
 // import heroImage from '../assets/andes-hero.jpg'
-import rainbowMountainImage from '../assets/rainbowMountainImage.jpg'
-import machuPicchuTrainImage from '../assets/machuPicchuTrainImage.jpg'
-import humantayLakeImage from '../assets/humantayLakeImage.jpg'
-import cuscoCityTourImage from '../assets/cuscoCityTour.jpg'
-import southValleyImage from '../assets/southValleyImage.jpg'
-import sacredValleyImage from '../assets/sacredValleyImage.jpg'
+import rainbowMountainImage from '../assets/rainbowMountainImage.webp'
+import machuPicchuTrainImage from '../assets/machuPicchuTrainImage.webp'
+import humantayLakeImage from '../assets/humantayLakeImage.webp'
+import cuscoCityTourImage from '../assets/cuscoCityTour.webp'
+import southValleyImage from '../assets/southValleyImage.webp'
+import sacredValleyImage from '../assets/sacredValleyImage.webp'
 
 export const routeCategories = ['all', 'highland', 'history', 'temples']
 

@@ -1,15 +1,14 @@
+
 .story-copy h2 {
   margin: 20px 0 0;
-  font-family: var(--serif);
+  font-family: var(--domino);
   font-size: clamp(60px, 8.5vw, 112px);
-  font-weight: 400;
-  letter-spacing: -0.055em;
+  font-weight: bold;
   line-height: 0.86;
   text-wrap: balance;
 }
 
 .story-copy h2 em {
-  color: var(--champagne);
   font-weight: 400;
 }
 
@@ -22,10 +21,20 @@
   padding-bottom: 142px;
 }
 
+/* .story-image-wrap {
+  position: relative;
+  height: 600px;
+  min-height: 600px;
+} */
 .story-image-wrap {
   position: relative;
+  height: 600px;
   min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #e8e2d8;
 }
+
 
 .story-image-wrap::before {
   position: absolute;
@@ -40,14 +49,38 @@
   pointer-events: none;
 }
 
-.story-image-wrap img {
-  height: 600px;
+/* .story-image-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 54% calc(50% + var(--parallax-y, 0px));
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 480ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 850ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.story-image-wrap .story-image-secondary {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.story-image-wrap.is-second-image-active .story-image-primary {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.story-image-wrap.is-second-image-active .story-image-secondary {
+  opacity: 1;
+  transform: none;
 }
 
 .image-caption {
   position: absolute;
+  z-index: 2;
   right: -24px;
   bottom: 30px;
   min-height: 58px;
@@ -61,6 +94,65 @@
   font-family: var(--serif);
   font-size: 16px;
   font-style: italic;
+} */
+ .story-image-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 54% calc(50% + var(--parallax-y, 0px));
+
+  opacity: 1;
+  transform: scale(1);
+
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+}
+
+.story-image-wrap .story-image-primary {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.story-image-wrap .story-image-secondary {
+  opacity: 0;
+  transform: scale(1.08);
+}
+
+/* Activación de la segunda imagen */
+.story-image-wrap.is-second-image-active .story-image-primary {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.story-image-wrap.is-second-image-active .story-image-secondary {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Caption */
+.image-caption {
+  position: absolute;
+  z-index: 2;
+  right: -24px;
+  bottom: 30px;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  color: var(--ocean);
+  font-family: var(--serif);
+  font-size: 16px;
+  font-style: italic;
+  transition: opacity 900ms ease;
 }
 
 .caption-mark {
@@ -86,7 +178,7 @@
 .story-intro {
   max-width: 500px;
   margin-top: 25px;
-  color: #586e69;
+  color: var(--ocean);
   font-size: 13px;
   line-height: 1.8;
   text-wrap: pretty;
@@ -105,24 +197,55 @@
   padding-right: 14px;
 }
 
+.text-link-speak {
+  min-height: 44px;
+  display: inline-flex;
+  background: var(--deep-ocean);
+  margin-left: 18px;
+  padding: 0 16px;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+}
+.text-link-speak:hover {
+  background: var(--champagne);
+  color: var(--deep-ocean);
+
+}
+
+.text-link-speak span {
+  color: #a78d63;
+  font-size: 16px;
+  transition: transform 180ms ease-out;
+}
+
+.text-link-speak:hover span {
+  transform: translate(3px, -2px);
+  color: var(--deep-ocean);
+}
+
 .small-index {
-  color: #87918a;
-  font-size: 8px;
+  color: black;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.14em;
 }
 
 .mission-vision h3 {
   margin: 15px 0 8px;
-  color: var(--ocean);
+  color: var(--ocean-deep);
   font-family: var(--serif);
   font-size: 23px;
   font-weight: 500;
 }
 
 .mission-vision p {
-  color: #667873;
-  font-size: 10px;
+  color: var(--ocean);
+  font-size: 12px;
   line-height: 1.8;
 }
 
@@ -198,5 +321,18 @@
 
   .mission-vision p {
     font-size: 9px;
+  }
+}
+
+/* @media (prefers-reduced-motion: reduce) {
+  .story-image-wrap img {
+    transition: opacity 180ms ease-out;
+    transform: none;
+  }
+} */
+@media (prefers-reduced-motion: reduce) {
+  .story-image-wrap img {
+    transition: opacity 250ms ease-out;
+    transform: none;
   }
 }

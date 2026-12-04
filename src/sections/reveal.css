@@ -20,12 +20,17 @@ html.has-scroll-reveal [data-reveal='title'] {
   transition-duration: 1550ms, 1200ms, 1400ms;
 }
 
-html.has-scroll-reveal [data-reveal='image'] {
+html.has-scroll-reveal [data-reveal='image'],
+html.has-scroll-reveal [data-reveal='image-repeat'] {
   clip-path: inset(30% 0);
   opacity: 0;
   transform: scale(1.12);
   transition-property: clip-path, opacity, transform;
   transition-duration: 1850ms, 1250ms, 1550ms;
+}
+
+html.has-scroll-reveal [data-reveal='image-repeat'] {
+  transition-duration: 900ms, 650ms, 900ms;
 }
 
 html.has-scroll-reveal [data-reveal].is-revealed {

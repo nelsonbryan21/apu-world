@@ -3,23 +3,24 @@ import { useState } from 'react'
 const navigation = {
   es: [
     ['Inicio', '#inicio'],
-    ['Nuestra esencia', '#esencia'],
     ['Rutas', '#rutas'],
+    ['Nuestra esencia', '#esencia'],
     ['Guías', '#guias'],
     ['Contacto', '#contacto'],
   ],
   en: [
     ['Home', '#inicio'],
-    ['Our spirit', '#esencia'],
     ['Routes', '#rutas'],
+    ['Our spirit', '#esencia'],
     ['Guides', '#guias'],
     ['Contact', '#contacto'],
   ],
 }
 
-function Header({ language, onLanguageChange }) {
+function Header({ language, onLanguageChange, isGalleryPage = false }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const isEnglish = language === 'en'
+  const sectionHref = (href) => isGalleryPage ? `/${href}` : href
 
   return (
     <header className="site-header">
@@ -52,7 +53,7 @@ function Header({ language, onLanguageChange }) {
         </div>
       </div>
       <div className={`navigation-wrap${menuOpen ? ' menu-is-open' : ''}`}>
-        <a className="brand-lockup" href="#inicio" aria-label="Apu World Travel, inicio" data-reveal="up">
+        <a className="brand-lockup" href={sectionHref('#inicio')} aria-label="Apu World Travel, inicio" data-reveal="up">
           <img src="/src/assets/logo.jpg" alt="Apu World Travel" id="brand-logo" />
         </a>
         <button
@@ -73,9 +74,9 @@ function Header({ language, onLanguageChange }) {
           data-reveal-stagger
         >
           {navigation[language].map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setMenuOpen(false)} data-reveal="up">{label}</a>
+            <a key={href} href={sectionHref(href)} onClick={() => setMenuOpen(false)} data-reveal="up">{label}</a>
           ))}
-          <a className="nav-cta" href="#contacto" onClick={() => setMenuOpen(false)} data-reveal="up">
+          <a className="nav-cta" href={sectionHref('#contacto')} onClick={() => setMenuOpen(false)} data-reveal="up">
             {isEnglish ? 'Plan my trip' : 'Planea mi viaje'} <span aria-hidden="true">↗</span>
           </a>
         </nav>

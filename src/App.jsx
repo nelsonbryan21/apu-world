@@ -6,7 +6,7 @@ import Story from './sections/Story.jsx'
 import Routes from './sections/Routes.jsx'
 import Guides from './sections/Guides.jsx'
 import MapExplorer from './sections/MapExplorer.jsx'
-import Gallery from './sections/Gallery.jsx'
+import Gallery, { GalleryPage } from './sections/Gallery.jsx'
 import Contact from './sections/Contact.jsx'
 import useScrollEffects from './sections/useScrollEffects.js'
 import './App.css'
@@ -20,17 +20,42 @@ import './sections/mapExplorer.css'
 import './sections/gallery.css'
 import './sections/contact.css'
 
+function normalizePathname(pathname) {
+  return pathname.replace(/\/+$/, '') || '/'
+}
+
 function App() {
   const [language, setLanguage] = useState('es')
   const [introVisible, setIntroVisible] = useState(true)
+  const [pathname, setPathname] = useState(() => normalizePathname(window.location.pathname))
+  const isGalleryPage = pathname === '/galeria'
   useScrollEffects(!introVisible)
+
+  const navigateTo = (path) => {
+    const nextPath = normalizePathname(path)
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath)
+    }
+    setPathname(nextPath)
+    window.scrollTo(0, 0)
+  }
+
+  useEffect(() => {
+    const syncPathname = () => setPathname(normalizePathname(window.location.pathname))
+    window.addEventListener('popstate', syncPathname)
+    return () => window.removeEventListener('popstate', syncPathname)
+  }, [])
 
   useEffect(() => {
     document.documentElement.lang = language
-    document.title = language === 'en'
-      ? 'Apu World Travel — Journeys shaped by the Andes'
-      : 'Apu World Travel — Viajes con el pulso de los Andes'
-  }, [language])
+    document.title = isGalleryPage
+      ? language === 'en'
+        ? 'Apu World Travel — Photo journal'
+        : 'Apu World Travel — Galería de viaje'
+      : language === 'en'
+        ? 'Apu World Travel — Journeys shaped by the Andes'
+        : 'Apu World Travel — Viajes con el pulso de los Andes'
+  }, [language, isGalleryPage])
 
   useEffect(() => {
     if (!introVisible) return undefined
@@ -58,17 +83,21 @@ function App() {
           </div>
         </div>
       )}
-      <Header language={language} onLanguageChange={setLanguage} />
+      <Header language={language} onLanguageChange={setLanguage} isGalleryPage={isGalleryPage} />
       <main>
-        <Hero language={language} />
-        <Routes language={language} />
-        <Story language={language} />
-        <Guides language={language} />
-        <MapExplorer language={language} />
-        <Gallery language={language} />
-        <Contact language={language} />
+        {isGalleryPage
+          ? <GalleryPage language={language} onNavigate={navigateTo} />
+          : <>
+            <Hero language={language} />
+            <Routes language={language} />
+            <Story language={language} />
+            <Guides language={language} />
+            <MapExplorer language={language} />
+            <Gallery language={language} onNavigate={navigateTo} />
+            <Contact language={language} />
+          </>}
       </main>
-      <Footer language={language} />
+      <Footer language={language} isGalleryPage={isGalleryPage} />
     </>
   )
 }

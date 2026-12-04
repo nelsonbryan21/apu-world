@@ -1,4 +1,5 @@
-import storyImage from '../assets/cusco-stone.jpg'
+import  southValleyImage  from '../assets/southValleyImage.webp'
+import cuscoCityTour from '../assets/cuscoCityTour.webp'
 import { MdMapsHomeWork } from "react-icons/md";
 
 function Story({ language }) {
@@ -6,8 +7,21 @@ function Story({ language }) {
 
   return (
     <section className="story-section section-shell" id="esencia">
-      <div className="story-image-wrap">
-        <img data-reveal="image" data-parallax="0.055" src={storyImage} alt={isEnglish ? 'Ancient stonework in the Andes' : 'Piedra ancestral en los Andes'} />
+      <div className="story-image-wrap" data-scroll-image-switch>
+        <img
+          className="story-image-primary"
+          data-parallax="0.055"
+          src={southValleyImage}
+          alt={isEnglish ? 'Ancient stonework in the Andes' : 'Piedra ancestral en los Andes'}
+          aria-hidden="false"
+        />
+        <img
+          className="story-image-secondary"
+          data-parallax="0.055"
+          src={cuscoCityTour}
+          alt={isEnglish ? 'Cusco city tour' : 'Tour por la ciudad de Cusco'}
+          aria-hidden="true"
+        />
         <div className="image-caption" data-reveal="up">
           <span className="caption-mark" aria-hidden="true">✳</span>
           <span>{isEnglish ? 'A land of many layers' : 'Una tierra de muchas capas'}</span>
@@ -45,7 +59,7 @@ function Story({ language }) {
             </p>
           </article>
         </div>
-        <a className="text-link" href="#contacto" data-reveal="up">
+        <a className="text-link-speak" href="#contacto" data-reveal="up">
           {isEnglish ? 'Get to know us' : 'Conversemos'} <span aria-hidden="true">↗</span>
         </a>
       </div>

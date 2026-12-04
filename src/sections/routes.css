@@ -202,9 +202,10 @@
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: transparent;
-  color: var(--ocean);
-  font-size: 23px;
+  background: var(--deep-ocean);
+  color: white;
+  font-weight: bold;
+  font-size: 25px;
   cursor: pointer;
   transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
 }
@@ -245,9 +246,9 @@
   margin-left: 18px;
   padding: 0 16px;
   border: 1px solid var(--line);
-  background: var(--paper);
-  color: var(--ocean);
-  font-size: 10px;
+  background: var(--deep-ocean);
+  color: white;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: border-color 180ms ease-out, background-color 180ms ease-out;
@@ -255,11 +256,12 @@
 
 .route-carousel-details:hover {
   border-color: var(--champagne);
+  color: var(--deep-ocean);
   background: rgba(201, 174, 130, 0.12);
 }
 
 .route-carousel-details span {
-  color: #a8843f;
+  color: white;
   font-size: 15px;
 }
 

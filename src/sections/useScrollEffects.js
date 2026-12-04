@@ -14,11 +14,25 @@ function useScrollEffects(enabled) {
     const observedElements = new WeakMap()
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
+        const targets = Array.from(observedElements.get(entry.target) || [entry.target])
+        targets.forEach((target) => {
+          if (entry.isIntersecting) {
+            target.classList.add('is-revealed')
+          } else if (target.getAttribute('data-reveal') === 'image-repeat') {
+            target.classList.remove('is-revealed')
+          }
+        })
+
         if (entry.isIntersecting) {
-          const targets = observedElements.get(entry.target) || [entry.target]
-          targets.forEach((target) => target.classList.add('is-revealed'))
-          observedElements.delete(entry.target)
-          revealObserver.unobserve(entry.target)
+          const repeatTargets = targets.filter(
+            (target) => target.getAttribute('data-reveal') === 'image-repeat',
+          )
+          if (repeatTargets.length) {
+            observedElements.set(entry.target, repeatTargets)
+          } else {
+            observedElements.delete(entry.target)
+            revealObserver.unobserve(entry.target)
+          }
         }
       })
     }, {
@@ -43,9 +57,12 @@ function useScrollEffects(enabled) {
       if (root.matches?.('[data-reveal]')) targets.push(root)
       root.querySelectorAll?.('[data-reveal]').forEach((element) => targets.push(element))
       targets.forEach((element) => {
-        if (element.classList.contains('is-revealed')) return
+        if (
+          element.classList.contains('is-revealed')
+          && element.getAttribute('data-reveal') !== 'image-repeat'
+        ) return
 
-        const observerTarget = ['image', 'title'].includes(element.getAttribute('data-reveal'))
+        const observerTarget = ['image', 'image-repeat', 'title'].includes(element.getAttribute('data-reveal'))
           ? element.parentElement
           : element
         if (!observerTarget) return
@@ -82,35 +99,46 @@ function useScrollEffects(enabled) {
   }, [enabled])
 
   useEffect(() => {
-    if (!enabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!enabled) {
       return undefined
     }
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let frameId = 0
-    const updateParallax = () => {
+    const updateScrollEffects = () => {
       if (frameId) return
 
       frameId = window.requestAnimationFrame(() => {
         frameId = 0
-        document.querySelectorAll('[data-parallax]').forEach((element) => {
-          const speed = Number.parseFloat(element.getAttribute('data-parallax')) || 0.08
-          const bounds = element.getBoundingClientRect()
-          const distance = (window.innerHeight / 2 - bounds.top - bounds.height / 2) * speed
-          const offset = Math.max(-100, Math.min(80, distance))
-          element.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`)
+        document.querySelectorAll('[data-scroll-image-switch]').forEach((wrapper) => {
+          const bounds = wrapper.getBoundingClientRect()
+          const isSecondImageActive = bounds.top + bounds.height / 2 < window.innerHeight / 2
+          wrapper.classList.toggle('is-second-image-active', isSecondImageActive)
+          wrapper.querySelector('.story-image-primary')?.setAttribute('aria-hidden', String(isSecondImageActive))
+          wrapper.querySelector('.story-image-secondary')?.setAttribute('aria-hidden', String(!isSecondImageActive))
         })
+
+        if (!prefersReducedMotion) {
+          document.querySelectorAll('[data-parallax]').forEach((element) => {
+            const speed = Number.parseFloat(element.getAttribute('data-parallax')) || 0.08
+            const bounds = element.getBoundingClientRect()
+            const distance = (window.innerHeight / 2 - bounds.top - bounds.height / 2) * speed
+            const offset = Math.max(-100, Math.min(80, distance))
+            element.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`)
+          })
+        }
       })
     }
 
-    window.addEventListener('scroll', updateParallax, { passive: true })
-    window.addEventListener('resize', updateParallax)
-    updateParallax()
+    window.addEventListener('scroll', updateScrollEffects, { passive: true })
+    window.addEventListener('resize', updateScrollEffects)
+    updateScrollEffects()
   
     
     return () => {
       window.cancelAnimationFrame(frameId)
-      window.removeEventListener('scroll', updateParallax)
-      window.removeEventListener('resize', updateParallax)
+      window.removeEventListener('scroll', updateScrollEffects)
+      window.removeEventListener('resize', updateScrollEffects)
     }
   }, [enabled])
 }
